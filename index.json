@@ -167,7 +167,7 @@
     },
     {
       "id": "douyin",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "label": "抖音",
       "locales": {
         "zh": {
@@ -204,6 +204,38 @@
           "verified": "2026-10-20",
           "fixture": true,
           "path": "platforms/douyin/mappings/feed.json"
+        },
+        {
+          "id": "douyin/live-comment",
+          "version": "0.1.0",
+          "entity": "live_comment",
+          "verified": null,
+          "fixture": true,
+          "path": "platforms/douyin/mappings/live-comment.json"
+        },
+        {
+          "id": "douyin/live-member",
+          "version": "0.1.0",
+          "entity": "live_member",
+          "verified": null,
+          "fixture": true,
+          "path": "platforms/douyin/mappings/live-member.json"
+        },
+        {
+          "id": "douyin/live-speech",
+          "version": "0.1.0",
+          "entity": "live_speech",
+          "verified": null,
+          "fixture": true,
+          "path": "platforms/douyin/mappings/live-speech.json"
+        },
+        {
+          "id": "douyin/live",
+          "version": "0.1.0",
+          "entity": "live",
+          "verified": null,
+          "fixture": true,
+          "path": "platforms/douyin/mappings/live.json"
         },
         {
           "id": "douyin/module-feed",
@@ -1340,6 +1372,28 @@
           "desc": {
             "zh": "浏览过的作品，推荐、搜索与作者主页中出现的作品，评论与回复，以及可下载的视频。",
             "en": "Posts you watch or see in feeds, search and profiles, comments and replies, plus downloadable videos."
+          }
+        },
+        {
+          "id": "live",
+          "packs": [
+            "douyin"
+          ],
+          "plugins": [
+            "official.douyin"
+          ],
+          "local": "douyin-live",
+          "name": {
+            "zh": "抖音直播",
+            "en": "Douyin live"
+          },
+          "desc": {
+            "zh": "看直播时点「开始记录」：记下弹幕与录音，口播转文字，看完可一键总结；同时只记一场。",
+            "en": "Click “Start recording” while watching: keeps chat messages and audio, transcribes the host and summarizes afterwards. One stream at a time."
+          },
+          "risk": {
+            "zh": "会在后台另外拉一路直播流来录音，多占一份网速；转文字用「设置 → 语音转写」。",
+            "en": "Pulls a second copy of the live stream in the background to record it, using extra bandwidth; transcription uses Settings → Speech-to-text."
           }
         }
       ]

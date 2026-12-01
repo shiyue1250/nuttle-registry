@@ -1,0 +1,139 @@
+{
+  "apiVersion": 1,
+  "id": "douyin/live-comment",
+  "version": "0.1.0",
+  "platform": "douyin",
+  "entity": "live_comment",
+  "match": {
+    "host": "www.douyin.com",
+    "path": "/nuttle/douyinlive/Comments"
+  },
+  "item_path": "comments",
+  "fields": {
+    "id": "id",
+    "live_id": "liveId",
+    "seq": "seq",
+    "nickname": "nickname",
+    "user_id": "username",
+    "content": "content",
+    "identity": "identity",
+    "create_time": "ts",
+    "offset": "offset",
+    "type": "type",
+    "pay_level": "pay_level",
+    "fans_level": "fans_level",
+    "fans_club": "fans_club",
+    "gift_name": "gift_name",
+    "gift_count": "gift_count",
+    "gift_diamonds": "gift_diamonds"
+  },
+  "schema": {
+    "create_time": {
+      "type": "unix_s",
+      "note": "弹幕的发送时间（平台消息自带，精确到秒）"
+    },
+    "seq": {
+      "type": "int",
+      "note": "发送时间（毫秒），按它排就是发言顺序"
+    },
+    "identity": {
+      "type": "int",
+      "note": "3 = 主播或场控（直播间 owner / 管理员）；1 = 观众"
+    },
+    "live_id": {
+      "type": "string",
+      "note": "哪一场直播；口播转文字（douyin/live-speech）用同一个编号"
+    },
+    "offset": {
+      "type": "duration_s",
+      "note": "在这场录音里的位置（秒），和口播的 offset 同一把尺子"
+    },
+    "type": {
+      "type": "string",
+      "note": "chat = 弹幕；gift = 礼物（content 写成「送出 X ×N」，连击同一组只留最终数量）"
+    },
+    "pay_level": {
+      "type": "int",
+      "note": "财富等级（抖音消费等级，页面上蓝色菱形里的数字）；没拿到为空"
+    },
+    "fans_level": {
+      "type": "int",
+      "note": "在这个主播粉丝团里的等级（页面上金色心形）；没加团为空"
+    },
+    "fans_club": {
+      "type": "string",
+      "note": "粉丝团名"
+    },
+    "gift_name": {
+      "type": "string",
+      "note": "礼物名"
+    },
+    "gift_count": {
+      "type": "int",
+      "note": "这一组送了几个"
+    },
+    "gift_diamonds": {
+      "type": "int",
+      "note": "这一组共值多少抖币（单价 × 个数）"
+    }
+  },
+  "trigger": "平台 → 抖音 → 抖音直播开启后，在浏览器打开直播并点击开始记录；记录期间的弹幕",
+  "fixture": "live-comment.fixture.json",
+  "author": "shiyue1250",
+  "license": "MIT",
+  "locales": {
+    "zh": {
+      "name": "抖音直播弹幕与礼物",
+      "description": "记录期间直播间里的弹幕与礼物，带发送人的财富等级与粉丝团等级"
+    },
+    "en": {
+      "name": "Douyin live chat and gifts",
+      "description": "Chat messages and gifts from a Douyin live stream while it was being recorded, with sender levels"
+    }
+  },
+  "jsonld": {
+    "@type": "Comment",
+    "map": {
+      "content": "text",
+      "create_time": "dateCreated",
+      "nickname": "author"
+    }
+  },
+  "display": {
+    "columns": [
+      "content",
+      "nickname",
+      "pay_level",
+      "fans_level",
+      "create_time",
+      "live_id"
+    ],
+    "labels": {
+      "zh": {
+        "content": "评论",
+        "nickname": "评论者",
+        "identity": "身份",
+        "create_time": "时间",
+        "live_id": "直播编号",
+        "pay_level": "财富等级",
+        "fans_level": "粉丝团等级"
+      },
+      "en": {
+        "content": "Comment",
+        "nickname": "By",
+        "identity": "Role",
+        "create_time": "Time",
+        "live_id": "Live id",
+        "pay_level": "Wealth level",
+        "fans_level": "Fan club level"
+      }
+    }
+  },
+  "relations": {
+    "parent": {
+      "card": "douyin/live",
+      "field": "live_id"
+    },
+    "order": "seq"
+  }
+}

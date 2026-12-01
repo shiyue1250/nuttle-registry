@@ -1,0 +1,105 @@
+{
+  "apiVersion": 1,
+  "id": "douyin/live-member",
+  "version": "0.1.0",
+  "platform": "douyin",
+  "entity": "live_member",
+  "match": {
+    "host": "www.douyin.com",
+    "path": "/nuttle/douyinlive/Members"
+  },
+  "item_path": "members",
+  "fields": {
+    "id": "id",
+    "live_id": "liveId",
+    "seq": "seq",
+    "nickname": "nickname",
+    "user_id": "username",
+    "identity": "identity",
+    "create_time": "ts",
+    "offset": "offset",
+    "pay_level": "pay_level",
+    "fans_level": "fans_level",
+    "fans_club": "fans_club"
+  },
+  "schema": {
+    "create_time": {
+      "type": "unix_s",
+      "note": "进直播间的时间"
+    },
+    "seq": {
+      "type": "int",
+      "note": "进场时间（毫秒）"
+    },
+    "identity": {
+      "type": "int",
+      "note": "3 = 主播或场控（直播间 owner / 管理员）；1 = 观众"
+    },
+    "live_id": {
+      "type": "string",
+      "note": "哪一场直播；口播转文字（douyin/live-speech）用同一个编号"
+    },
+    "offset": {
+      "type": "duration_s",
+      "note": "在这场录音里的位置（秒），和口播的 offset 同一把尺子"
+    },
+    "pay_level": {
+      "type": "int",
+      "note": "财富等级（抖音消费等级，页面上蓝色菱形里的数字）；没拿到为空"
+    },
+    "fans_level": {
+      "type": "int",
+      "note": "在这个主播粉丝团里的等级（页面上金色心形）；没加团为空"
+    },
+    "fans_club": {
+      "type": "string",
+      "note": "粉丝团名"
+    }
+  },
+  "trigger": "平台 → 抖音 → 抖音直播开启后，在浏览器打开直播并点击开始记录；记录期间进直播间的人",
+  "fixture": "live-member.fixture.json",
+  "author": "shiyue1250",
+  "license": "MIT",
+  "locales": {
+    "zh": {
+      "name": "抖音直播进场",
+      "description": "记录期间进直播间的人，带财富等级与粉丝团等级"
+    },
+    "en": {
+      "name": "Douyin live arrivals",
+      "description": "People who joined a Douyin live stream while it was being recorded, with their levels"
+    }
+  },
+  "display": {
+    "columns": [
+      "nickname",
+      "pay_level",
+      "fans_level",
+      "create_time",
+      "live_id"
+    ],
+    "labels": {
+      "zh": {
+        "nickname": "观众",
+        "pay_level": "财富等级",
+        "fans_level": "粉丝团等级",
+        "create_time": "时间",
+        "live_id": "直播编号"
+      },
+      "en": {
+        "nickname": "Viewer",
+        "pay_level": "Wealth level",
+        "fans_level": "Fan club level",
+        "create_time": "Time",
+        "live_id": "Live id"
+      }
+    }
+  },
+  "relations": {
+    "parent": {
+      "card": "douyin/live",
+      "field": "live_id"
+    },
+    "order": "seq"
+  }
+}

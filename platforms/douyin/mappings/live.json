@@ -1,0 +1,103 @@
+{
+  "apiVersion": 1,
+  "id": "douyin/live",
+  "version": "0.1.0",
+  "platform": "douyin",
+  "entity": "live",
+  "match": {
+    "host": "www.douyin.com",
+    "path": "/nuttle/douyinlive/Session"
+  },
+  "item_path": "",
+  "fields": {
+    "id": "liveId",
+    "title": "title",
+    "author": "anchor",
+    "cover": "cover",
+    "start": "start",
+    "end": "end",
+    "online_max": "online_max",
+    "like_count": "likes",
+    "audio_secs": "audio_secs",
+    "recording": "recording",
+    "products": "products"
+  },
+  "schema": {
+    "cover": {
+      "type": "image"
+    },
+    "start": {
+      "type": "unix_s",
+      "note": "开始看（开始记录）的时间；同一场退出再进接着记"
+    },
+    "end": {
+      "type": "unix_s",
+      "note": "最后一次记录的时间"
+    },
+    "audio_secs": {
+      "type": "duration_s",
+      "note": "录音时长；录音在数据目录 media/live/<直播编号>.aac"
+    },
+    "recording": {
+      "type": "bool",
+      "note": "还在记录"
+    },
+    "online_max": {
+      "type": "int",
+      "note": "记录期间弹幕连接里见到的最高在线人数"
+    },
+    "like_count": {
+      "type": "int",
+      "note": "直播间点赞累计（平台给的总数）"
+    },
+    "products": {
+      "type": "json",
+      "note": "讲解过的商品（直播间「讲解中」商品卡的记录）：[{id（链接 id-价格分，同一链接换价即另一件）, title, img, price（元）, list_no（链接号）, sold（链接累计已售）, spans（讲解时段 [[开始, 结束 | null]]，录音里的秒数，null = 正在讲）}]"
+    }
+  },
+  "trigger": "平台 → 抖音 → 抖音直播开启后，在浏览器打开直播并点击开始记录",
+  "fixture": "live.fixture.json",
+  "author": "shiyue1250",
+  "license": "MIT",
+  "locales": {
+    "zh": {
+      "name": "抖音直播",
+      "description": "记录过的抖音直播：主播、标题、最高在线、点赞、录音时长与口播"
+    },
+    "en": {
+      "name": "Douyin live streams",
+      "description": "Recorded Douyin live streams with host, title, peak viewers, likes, audio and speech"
+    }
+  },
+  "display": {
+    "columns": [
+      "title",
+      "author",
+      "start",
+      "audio_secs",
+      "online_max",
+      "like_count",
+      "cover"
+    ],
+    "labels": {
+      "zh": {
+        "title": "标题",
+        "author": "主播",
+        "start": "开始",
+        "audio_secs": "录音",
+        "online_max": "最高在线",
+        "like_count": "点赞",
+        "cover": "封面"
+      },
+      "en": {
+        "title": "Title",
+        "author": "Host",
+        "start": "Start",
+        "audio_secs": "Recording",
+        "online_max": "Peak viewers",
+        "like_count": "Likes",
+        "cover": "Cover"
+      }
+    }
+  }
+}

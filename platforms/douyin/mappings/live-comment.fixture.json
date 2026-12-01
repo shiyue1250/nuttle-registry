@@ -1,0 +1,79 @@
+{
+  "response": {
+    "comments": [
+      {
+        "id": "douyin-7713964599480945471-7581234567890123456",
+        "liveId": "douyin-7713964599480945471",
+        "seq": 1796055000123,
+        "nickname": "示例观众",
+        "username": "42",
+        "content": "这件有 M 码吗",
+        "identity": 1,
+        "ts": 1796055000,
+        "offset": 95,
+        "type": "chat",
+        "pay_level": 13,
+        "fans_level": 1,
+        "fans_club": ""
+      },
+      {
+        "id": "douyin-7713964599480945471-gift-42-9001",
+        "liveId": "douyin-7713964599480945471",
+        "seq": 1796055001000,
+        "nickname": "示例观众",
+        "username": "42",
+        "content": "送出 小心心 ×10",
+        "identity": 1,
+        "ts": 1796055001,
+        "offset": 96,
+        "type": "gift",
+        "pay_level": 13,
+        "fans_level": 1,
+        "fans_club": "",
+        "gift_name": "小心心",
+        "gift_count": 10,
+        "gift_diamonds": 10
+      }
+    ]
+  },
+  "expected": [
+    {
+      "id": "douyin-7713964599480945471-7581234567890123456",
+      "live_id": "douyin-7713964599480945471",
+      "seq": 1796055000123,
+      "nickname": "示例观众",
+      "user_id": "42",
+      "content": "这件有 M 码吗",
+      "identity": 1,
+      "create_time": 1796055000,
+      "extra": {},
+      "offset": 95,
+      "type": "chat",
+      "pay_level": 13,
+      "fans_level": 1,
+      "fans_club": "",
+      "gift_name": null,
+      "gift_count": null,
+      "gift_diamonds": null
+    },
+    {
+      "id": "douyin-7713964599480945471-gift-42-9001",
+      "live_id": "douyin-7713964599480945471",
+      "seq": 1796055001000,
+      "nickname": "示例观众",
+      "user_id": "42",
+      "content": "送出 小心心 ×10",
+      "identity": 1,
+      "create_time": 1796055001,
+      "extra": {},
+      "offset": 96,
+      "type": "gift",
+      "pay_level": 13,
+      "fans_level": 1,
+      "fans_club": "",
+      "gift_name": "小心心",
+      "gift_count": 10,
+      "gift_diamonds": 10
+    }
+  ]
+}

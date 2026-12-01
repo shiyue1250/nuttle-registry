@@ -1,0 +1,35 @@
+{
+  "response": {
+    "members": [
+      {
+        "id": "douyin-7713964599480945471-7581234567890123999",
+        "liveId": "douyin-7713964599480945471",
+        "seq": 1796055002000,
+        "nickname": "示例观众乙",
+        "username": "43",
+        "identity": 1,
+        "ts": 1796055002,
+        "offset": 97,
+        "pay_level": 8,
+        "fans_level": null,
+        "fans_club": ""
+      }
+    ]
+  },
+  "expected": [
+    {
+      "id": "douyin-7713964599480945471-7581234567890123999",
+      "live_id": "douyin-7713964599480945471",
+      "seq": 1796055002000,
+      "nickname": "示例观众乙",
+      "user_id": "43",
+      "identity": 1,
+      "create_time": 1796055002,
+      "extra": {},
+      "offset": 97,
+      "pay_level": 8,
+      "fans_level": null,
+      "fans_club": ""
+    }
+  ]
+}
