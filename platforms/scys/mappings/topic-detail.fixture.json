@@ -1,0 +1,40 @@
+{
+  "context": {
+    "host": "scys",
+    "path": "/topicDetail"
+  },
+  "response": {
+    "detailUrl": "https://scys.com/articleDetail/xq_topic/1000000000000002",
+    "topicDTO": {
+      "articleContent": "示例正文开头：这是一段编的帖子",
+      "commentsCount": 4,
+      "entityId": "1000000000000002",
+      "entityType": "xq_topic",
+      "favoriteCount": 9,
+      "gmtCreate": 1786333426,
+      "likeCount": 15,
+      "readingCount": 1200,
+      "showTitle": "示例帖子标题"
+    },
+    "topicUserDTO": {
+      "name": "示例作者",
+      "unionUserId": "100001"
+    }
+  },
+  "expected": [
+    {
+      "id": "1000000000000002",
+      "type": "xq_topic",
+      "title": "示例帖子标题",
+      "url": "https://scys.com/articleDetail/xq_topic/1000000000000002",
+      "author": "示例作者",
+      "author_id": "100001",
+      "view_count": 1200,
+      "like_count": 15,
+      "comment_count": 4,
+      "collect_count": 9,
+      "create_time": 1786333426,
+      "extra": {}
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "apiVersion": 1,
+  "id": "scys/topic-detail",
+  "version": "0.1.0",
+  "platform": "scys",
+  "entity": "post",
+  "match": {
+    "host": "scys",
+    "path": "topicDetail"
+  },
+  "item_path": "",
+  "fields": {
+    "id": "topicDTO.entityId",
+    "type": "topicDTO.entityType",
+    "title": "topicDTO.showTitle",
+    "url": "detailUrl",
+    "author": "topicUserDTO.name",
+    "author_id": "topicUserDTO.unionUserId",
+    "view_count": "topicDTO.readingCount",
+    "like_count": "topicDTO.likeCount",
+    "comment_count": "topicDTO.commentsCount",
+    "collect_count": "topicDTO.favoriteCount",
+    "create_time": "topicDTO.gmtCreate"
+  },
+  "schema": {
+    "view_count": {
+      "type": "int",
+      "note": "阅读数"
+    },
+    "like_count": {
+      "type": "int"
+    },
+    "comment_count": {
+      "type": "int"
+    },
+    "collect_count": {
+      "type": "int"
+    },
+    "create_time": {
+      "type": "time",
+      "note": "发帖时间（秒）"
+    }
+  },
+  "trigger": "成品标「已发」、发布地址是 scys.com/articleDetail/<类型>/<编号> 时，发布后回档每小时调一次生财有术官方 MCP 的 topicDetail；囤囤鼠 Bot 调这个工具时也会存下",
+  "note": "字段按 2026-12-04 真实返回核对（topicDTO 带 entityId、entityType、showTitle、readingCount、likeCount、commentsCount、favoriteCount、gmtCreate；根上有 detailUrl、topicUserDTO）。正文 articleContent 很长，不进内容（原始记录里有）。样本是编的。",
+  "fixture": "topic-detail.fixture.json",
+  "verified": "2026-12-04",
+  "author": "shiyue1250",
+  "license": "MIT",
+  "locales": {
+    "zh": {
+      "name": "生财有术 · 帖子详情",
+      "description": "一篇生财有术帖子的标题、作者、阅读 / 点赞 / 评论 / 收藏数和发帖时间（发布后回档用）"
+    },
+    "en": {
+      "name": "Shengcai Youshu · post detail",
+      "description": "One Shengcai Youshu post: title, author, reads / likes / comments / saves and posting time (for post-publish tracking)"
+    }
+  },
+  "display": {
+    "columns": [
+      "title",
+      "author",
+      "view_count",
+      "like_count",
+      "comment_count",
+      "collect_count"
+    ],
+    "labels": {
+      "zh": {
+        "title": "标题",
+        "author": "作者",
+        "view_count": "阅读",
+        "like_count": "点赞",
+        "comment_count": "评论",
+        "collect_count": "收藏"
+      },
+      "en": {
+        "title": "Title",
+        "author": "Author",
+        "view_count": "Reads",
+        "like_count": "Likes",
+        "comment_count": "Comments",
+        "collect_count": "Saves"
+      }
+    }
+  }
+}

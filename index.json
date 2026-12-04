@@ -530,7 +530,7 @@
     },
     {
       "id": "scys",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "label": "生财有术",
       "locales": {
         "zh": {
@@ -542,6 +542,14 @@
       },
       "hosts": [],
       "cards": [
+        {
+          "id": "scys/topic-detail",
+          "version": "0.1.0",
+          "entity": "post",
+          "verified": "2026-12-04",
+          "fixture": true,
+          "path": "platforms/scys/mappings/topic-detail.json"
+        },
         {
           "id": "scys/topic-footprints",
           "version": "0.1.0",
