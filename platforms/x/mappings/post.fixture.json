@@ -47,6 +47,8 @@
       "reply_count": 2,
       "quote_count": 0,
       "bookmark_count": 1,
+      "reach_x": 0.1,
+      "save_rate": 0.1,
       "media_type": "video",
       "cover": "https://pbs.twimg.com/amplify_video_thumb/example/img/example.jpg",
       "duration_s": 25,

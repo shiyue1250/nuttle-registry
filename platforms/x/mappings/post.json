@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "id": "x/post",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "platform": "x",
   "entity": "post",
   "match": {
@@ -25,6 +25,8 @@
     "reply_count": "reply_count",
     "quote_count": "quote_count",
     "bookmark_count": "bookmark_count",
+    "reach_x": "view_count/followers",
+    "save_rate": "bookmark_count/like_count",
     "media_type": "media_type",
     "cover": "cover",
     "duration_s": "duration_s",
@@ -62,6 +64,14 @@
     },
     "bookmark_count": {
       "type": "int"
+    },
+    "reach_x": {
+      "type": "int",
+      "note": "浏览 ÷ 作者粉丝：低粉高爆的帖子这个数大"
+    },
+    "save_rate": {
+      "type": "int",
+      "note": "收藏 ÷ 点赞：高的多是干货"
     },
     "followers": {
       "type": "int",
@@ -121,7 +131,9 @@
       "quote_count",
       "bookmark_count",
       "duration_s",
-      "followers"
+      "followers",
+      "reach_x",
+      "save_rate"
     ],
     "labels": {
       "zh": {
@@ -136,7 +148,9 @@
         "quote_count": "引用",
         "bookmark_count": "收藏",
         "duration_s": "时长",
-        "followers": "作者粉丝"
+        "followers": "作者粉丝",
+        "reach_x": "破圈（浏览 / 粉丝）",
+        "save_rate": "收藏 / 点赞"
       },
       "en": {
         "cover": "Media",
@@ -150,7 +164,9 @@
         "quote_count": "Quotes",
         "bookmark_count": "Bookmarks",
         "duration_s": "Duration",
-        "followers": "Followers"
+        "followers": "Followers",
+        "reach_x": "Reach (views / followers)",
+        "save_rate": "Bookmarks / likes"
       }
     }
   },

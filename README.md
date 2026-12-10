@@ -66,7 +66,7 @@ nuttle --check registry/platforms/xiaohongshu/mappings/comment-page.json --updat
 ## 源路径能写什么
 
 - 点号路径取嵌套值：`user_info.nickname`；数组下标用数字：`images.0.url`
-- 末尾 `/N` 做除法：`price/100`（分转元）、`rate/10000`
+- 末尾 `/N` 做除法：`price/100`（分转元）、`rate/10000`；`/` 后写另一个字段就是两个字段相除：`view_count/followers`
 - `$path` / `$host` 取请求上下文：比如 Amazon 变体要记来自哪个商品页；`$q.<名>` 取请求网址里的查询参数（原样不解码）
 - 以 `=` 开头是模板，用来拼原文链接：`"url": "=https://{$host}/dp/{defaultAsin}"`，花括号里写点号路径或 `$` 变量；任一处取不到值就整条为空，不产出坏链接
 - 目标字段以 `extra.` 开头的整块保留原值（嵌套列表照搬）

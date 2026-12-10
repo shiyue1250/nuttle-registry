@@ -43,6 +43,7 @@ JSON, one file per card, validated by [`schema/mapping-card.schema.json`](schema
 
 - `a.b.c` — walk object keys; numeric segments index arrays.
 - `path/N` — divide the number at `path` by `N`, rounded to 2 decimals (e.g. `create_time/1000` turns milliseconds into seconds).
+- `path/otherPath` — divide one field by another, rounded to 2 decimals (e.g. `view_count/followers`); empty when the divisor is missing or 0.
 - `extra.<name>` as an **output** field keeps the whole source value under `extra`.
 - `$path` / `$host` as a **source** read the request context instead of the response body; `$q.<name>` reads a query parameter of the request URL (raw, not decoded).
 - `=<template>` as a **source** builds a string, mainly the original link: `=https://{$host}/dp/{defaultAsin}`. Braces hold a field path or a `$` variable. If any placeholder is empty the whole value is null — never a half-built link.
@@ -145,6 +146,7 @@ Breaking changes bump `apiVersion`. Hosts must reject cards with an `apiVersion`
 
 - `a.b.c`：按键逐层取值，数字段表示数组下标。
 - `路径/N`：把取到的数除以 N，保留两位小数，例如 `create_time/1000` 把毫秒换成秒。
+- `路径/另一个路径`：两个字段相除，保留两位小数，例如 `view_count/followers`；除数取不到或是 0 时为空。
 - 输出字段写成 `extra.<名>`：把源值整块保留到 `extra` 里。
 - 源路径写 `$path` / `$host`：取请求上下文，而不是响应正文；`$q.<名>` 取请求网址的查询参数（原样，不解码）。
 - 源路径以 `=` 开头是模板，主要用来拼原文链接：`=https://{$host}/dp/{defaultAsin}`。花括号里是字段路径或 `$` 变量，任一处为空则整条为空，不产出半截链接。
