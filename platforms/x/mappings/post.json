@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "id": "x/post",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "platform": "x",
   "entity": "post",
   "match": {
@@ -123,17 +123,17 @@
       "cover",
       "title",
       "author",
-      "create_time",
       "view_count",
+      "reach_x",
+      "save_rate",
+      "create_time",
       "like_count",
       "retweet_count",
       "reply_count",
       "quote_count",
       "bookmark_count",
       "duration_s",
-      "followers",
-      "reach_x",
-      "save_rate"
+      "followers"
     ],
     "labels": {
       "zh": {
@@ -149,7 +149,7 @@
         "bookmark_count": "收藏",
         "duration_s": "时长",
         "followers": "作者粉丝",
-        "reach_x": "破圈（浏览 / 粉丝）",
+        "reach_x": "破圈",
         "save_rate": "收藏 / 点赞"
       },
       "en": {
@@ -165,7 +165,7 @@
         "bookmark_count": "Bookmarks",
         "duration_s": "Duration",
         "followers": "Followers",
-        "reach_x": "Reach (views / followers)",
+        "reach_x": "Reach",
         "save_rate": "Bookmarks / likes"
       }
     }
