@@ -9,7 +9,7 @@ The bridge is only a bridge: this is a prompt template for your Agent; the analy
 
 - Platform pack `weixin` 0.4+ (cards `weixin/live-speech`, `weixin/live-comment`)
 - "WeChat Channels full data" plugin 0.10+, with the "WeChat Channels" plugin enabled
-- Settings → Speech-to-text: a local model or an online service (without it you get comments only, no speech)
+- Settings → AI & usage → Set up a model → Speech-to-text: a local model or an online service (without it you get comments only, no speech)
 - You are in the live room in desktop WeChat and keep it open (transcription stops within 90 seconds after you leave)
 
 ## Fields

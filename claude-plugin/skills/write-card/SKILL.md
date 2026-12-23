@@ -13,7 +13,7 @@ A mapping card turns one JSON API response the user's browser already loaded int
 - **Pure data.** A card is a JSON file of field paths. Do not put code in it.
 - **Ask before anything public.** Creating a public repository or a release publishes the card and its fixture. Show the user exactly what will be published and wait for an explicit yes.
 
-If the `nuttle` MCP tools (`list_endpoints`, `sample_raw`, `add_mapping`, …) are not available, the Nuttle desktop app is not running — ask the user to start it and enable the target site in its "采集范围 / Capture scope" page.
+If the `nuttle` MCP tools (`list_endpoints`, `sample_raw`, `add_mapping`, …) are not available, the Nuttle desktop app is not running — ask the user to start it and enable the target site under Settings → Language & maintenance → Advanced interfaces (设置 → 语言与维护 → 高级接口).
 
 ## 1. Find the endpoint
 

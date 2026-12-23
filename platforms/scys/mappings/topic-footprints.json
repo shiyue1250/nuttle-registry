@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "id": "scys/topic-footprints",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "platform": "scys",
   "entity": "topic",
   "match": {
@@ -37,18 +37,18 @@
       "type": "int"
     },
     "create_time": {
-      "type": "time",
+      "type": "unix_s",
       "note": "发帖时间（秒）"
     },
     "access_time": {
-      "type": "time",
+      "type": "unix_s",
       "note": "你最后一次看这篇的时间（秒）"
     },
     "content": {
       "note": "正文开头的预览，不是全文"
     }
   },
-  "trigger": "设置 → AI → 外部服务 → 生财有术 →「自动囤」勾上「我看过的帖子」后按间隔调用；囤囤鼠 Bot 调这个工具时也会存下",
+  "trigger": "设置 → AI 与用量 → 外部服务与技能 → 生财有术 →「自动囤」勾上「我看过的帖子」后按间隔调用；囤囤鼠 Bot 调这个工具时也会存下",
   "note": "字段按 2026-11-01 真实返回核对（items[] 每条带 entityId、entityType=xq_topic、title、contentPreview、author{name,unionUserId,avatar}、likeCount、commentCount、favoriteCount、createdAt、accessTimestamp）。样本是编的，不放真实帖子。帖子网页地址的格式没核实，不拼链接。",
   "fixture": "topic-footprints.fixture.json",
   "verified": "2026-11-02",

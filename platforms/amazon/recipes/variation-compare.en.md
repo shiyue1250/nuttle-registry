@@ -6,7 +6,7 @@ Prices are not in this data (see "Known limits") — this recipe answers "whose 
 ## Requirements
 
 - Platform pack `amazon` (mapping card `amazon/dp-twister` ≥ 0.2.0, entity kind `variation`)
-- The Amazon site is turned on in the console under "Settings → Capture scope"
+- Amazon is connected on the Sources page in Nuttle
 - The person opens product detail pages on amazon.com (`/dp/<ASIN>`); the variation data embedded in the page is captured without clicking anything
 
 ## Fields of a variation entity

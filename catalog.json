@@ -66,8 +66,8 @@
           "en": "Click “Start recording” while watching: keeps comments, audio and the products shown, transcribes the host and summarizes afterwards. One stream at a time."
         },
         "risk": {
-          "zh": "会在后台另外拉一路直播流来录音，多占一份网速；转文字用「设置 → 语音转写」。",
-          "en": "Pulls a second copy of the live stream in the background to record it, using extra bandwidth; transcription uses Settings → Speech-to-text."
+          "zh": "会在后台另外拉一路直播流来录音，多占一份网速；转文字用「设置 → AI 与用量 → 配置模型 → 语音转写」。",
+          "en": "Pulls a second copy of the live stream in the background to record it, using extra bandwidth; transcription is set under Settings → AI & usage → Set up a model → Speech-to-text."
         }
       },
       {
@@ -344,8 +344,8 @@
           "en": "Click “Start recording” while watching: keeps chat messages and audio, transcribes the host and summarizes afterwards. One stream at a time."
         },
         "risk": {
-          "zh": "会在后台另外拉一路直播流来录音，多占一份网速；转文字用「设置 → 语音转写」。",
-          "en": "Pulls a second copy of the live stream in the background to record it, using extra bandwidth; transcription uses Settings → Speech-to-text."
+          "zh": "会在后台另外拉一路直播流来录音，多占一份网速；转文字用「设置 → AI 与用量 → 配置模型 → 语音转写」。",
+          "en": "Pulls a second copy of the live stream in the background to record it, using extra bandwidth; transcription is set under Settings → AI & usage → Set up a model → Speech-to-text."
         }
       }
     ]
@@ -750,8 +750,8 @@
           "en": "Posts I viewed"
         },
         "desc": {
-          "zh": "在「设置 → AI → 外部服务」接入生财有术后按间隔自动囤。",
-          "en": "Collected on a schedule after connecting Shengcai Youshu in Settings → AI → External services."
+          "zh": "在「设置 → AI 与用量 → 外部服务与技能」接入生财有术后按间隔自动囤。",
+          "en": "Collected on a schedule after connecting Shengcai Youshu in Settings → AI & usage → Services and skills."
         }
       }
     ]

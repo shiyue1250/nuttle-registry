@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "id": "scys/topic-detail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "platform": "scys",
   "entity": "post",
   "match": {
@@ -37,7 +37,7 @@
       "type": "int"
     },
     "create_time": {
-      "type": "time",
+      "type": "unix_s",
       "note": "发帖时间（秒）"
     }
   },
